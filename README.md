@@ -1,19 +1,19 @@
-🧠 AI Resume + Interview Agent
+AI Resume + Interview Agent
 
 An AI-powered interview preparation system built with Streamlit and OpenAI API.
 It analyzes resumes, generates interview questions, and evaluates user answers in real time using LLM-based agents.
 
-🚀 Features
-📄 Upload and parse resume (PDF)
-🧠 AI-powered resume analysis
-🎯 Generates technical + behavioral interview questions
-🎤 Interactive mock interview mode
-📊 AI-based answer evaluation with scoring
-💬 Personalized feedback and improved answers
-⚡ Real-time Streamlit UI
+Features
+ Upload and parse resume (PDF)
+ AI-powered resume analysis
+ Generates technical + behavioral interview questions
+ Interactive mock interview mode
+ AI-based answer evaluation with scoring
+ Personalized feedback and improved answers
+ Real-time Streamlit UI
 
 
-🏗️ System Architecture
+System Architecture
 User (Streamlit UI)
         ↓
 Resume Upload (PDF)
@@ -27,7 +27,7 @@ OpenAI LLM Agents
         ↓
 Streamlit UI Output
 
-🧰 Tech Stack
+Tech Stack
 Python – Core backend logic
 Streamlit – Frontend UI
 OpenAI API (GPT models) – AI reasoning engine
@@ -35,7 +35,7 @@ PyPDF2 – PDF text extraction
 python-dotenv – Environment variable management
 
 
-📁 Project Structure
+Project Structure
 ai-interview-agent/
 │
 ├── app.py               # Streamlit UI
@@ -44,7 +44,7 @@ ai-interview-agent/
 ├── .env                 # API keys (not shared)
 └── requirements.txt
 
-<!-- ⚙️ Installation & Setup
+
 1. Clone the repository
 git clone https://github.com/your-username/ai-interview-agent.git
 cd ai-interview-agent
@@ -62,7 +62,8 @@ Create a .env file:
 OPENAI_API_KEY=your_api_key_here
 5. Run the app
 streamlit run app.py -->
-🧠 How It Works
+
+How It Works
 
 User uploads a resume (PDF)
 System extracts text using PyPDF2
@@ -78,11 +79,11 @@ AI evaluates answers:
 Score (0–10)
 Feedback
 Improved answer suggestion
-🤖 AI Agent Design
+AI Agent Design
 
 This project uses prompt-based AI agents:
 
-💡 Key Learnings
+Key Learnings
 Building LLM-based workflow systems
 Prompt engineering for role-based agents
 Streamlit UI development
