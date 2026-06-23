@@ -1,7 +1,14 @@
-from openai import OpenAI
+from groq import Groq
+from dotenv import load_dotenv
 import os
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+load_dotenv()
+
+client = Groq(
+    api_key=os.getenv("GROQ_API_KEY")
+)
+
+MODEL = "llama-3.3-70b-versatile"
 
 
 def analyze_resume(resume_text):
@@ -19,8 +26,10 @@ Return:
 """
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}]
+        model=MODEL,
+        messages=[
+            {"role": "user", "content": prompt}
+        ]
     )
 
     return response.choices[0].message.content
@@ -28,14 +37,20 @@ Return:
 
 def generate_questions(resume_text):
     prompt = f"""
-Based on this resume, generate 5 technical + 3 behavioral interview questions:
+Based on this resume, generate:
 
+- 5 Technical Interview Questions
+- 3 Behavioral Interview Questions
+
+Resume:
 {resume_text}
 """
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}]
+        model=MODEL,
+        messages=[
+            {"role": "user", "content": prompt}
+        ]
     )
 
     return response.choices[0].message.content
@@ -45,19 +60,25 @@ def evaluate_answer(question, answer):
     prompt = f"""
 You are an interviewer.
 
-Question: {question}
+Question:
+{question}
 
-Candidate Answer: {answer}
+Candidate Answer:
+{answer}
 
 Evaluate:
-- Score (0-10)
-- Feedback
-- Better answer suggestion
+
+1. Score (0-10)
+2. Strengths
+3. Weaknesses
+4. Better Answer Suggestion
 """
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}]
+        model=MODEL,
+        messages=[
+            {"role": "user", "content": prompt}
+        ]
     )
 
     return response.choices[0].message.content
